@@ -1,186 +1,591 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cap Étude | Conseil & Accompagnement Études à l'Étranger</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAP ÉTUDES — Étudier en Europe, à votre mesure</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1e293b; line-height: 1.6; background-color: #f8fafc; }
+    :root {
+      --primary: #0e4194;
+      --primary-dark: #092b63;
+      --primary-soft: #eff6ff;
+      --accent: #f97316;
+      --accent-dark: #ea580c;
+      --accent-soft: #fff7ed;
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
 
-    /* Navbar */
-    header { background: #0f172a; color: #fff; padding: 16px 8%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
-    .logo { font-size: 24px; font-weight: bold; color: #38bdf8; letter-spacing: 0.5px; }
-    .logo span { color: #fff; }
-    nav a { color: #e2e8f0; text-decoration: none; margin-left: 22px; font-size: 15px; font-weight: 500; transition: 0.3s; }
-    nav a:hover { color: #38bdf8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1140px;
+      margin: auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      position: relative;
+    }
+    .brand-mark::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      top: -2px;
+      right: -2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-light { background: #fff; color: var(--primary); }
+    .btn-light:hover { background: var(--primary-soft); }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary-soft); }
 
     /* Hero */
-    .hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; text-align: center; padding: 90px 20px; }
-    .hero h1 { font-size: 38px; max-width: 800px; margin: 0 auto 18px; line-height: 1.3; }
-    .hero p { font-size: 18px; max-width: 650px; margin: 0 auto 32px; color: #cbd5e1; }
-    .btn { display: inline-block; background: #38bdf8; color: #0f172a; padding: 14px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; transition: 0.3s; border: none; cursor: pointer; }
-    .btn:hover { background: #0284c7; color: #fff; transform: translateY(-2px); }
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 65%, #1e3a8a 100%);
+      color: #fff;
+      padding: 78px 20px;
+    }
+    .hero-grid {
+      max-width: 1140px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: #fdba74; }
+    .hero p { color: #e2e8f0; font-size: 1.04rem; margin-bottom: 26px; max-width: 590px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .hero-panel h3 { color: #fed7aa; font-size: 1.05rem; margin-bottom: 16px; }
+    .kpi {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .kpi:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .kpi strong { display: block; font-size: 1.25rem; }
+    .kpi span { font-size: 0.86rem; color: #cbd5e1; }
 
     /* Sections */
-    section { padding: 70px 8%; max-width: 1200px; margin: auto; }
-    h2 { text-align: center; font-size: 30px; color: #0f172a; margin-bottom: 45px; }
-    h2::after { content: ''; display: block; width: 65px; height: 4px; background: #38bdf8; margin: 12px auto 0; border-radius: 2px; }
+    section { padding: 70px 20px; }
+    .bg-soft { background: var(--bg-soft); }
+    .container { max-width: 1140px; margin: auto; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .sec-tag {
+      display: inline-block;
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .sec-head h2 { color: var(--primary); font-size: clamp(1.55rem, 3vw, 2.2rem); margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); }
 
-    /* Grid Cards */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
-    .card { background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border-top: 4px solid #1e3a8a; transition: 0.3s; }
-    .card:hover { transform: translateY(-5px); }
-    .card h3 { color: #1e3a8a; margin-bottom: 12px; font-size: 20px; }
-    .card p { font-size: 15px; color: #475569; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 
-    /* Destinations */
-    .dest-card { text-align: center; border-top-color: #38bdf8; }
-    .dest-flag { font-size: 42px; margin-bottom: 12px; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); }
+    .card h3 { color: var(--primary); font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
 
-    /* Formulaire & Contact */
-    .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; background: #fff; padding: 40px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
-    .contact-info { background: #0f172a; color: #fff; padding: 35px; border-radius: 10px; display: flex; flex-direction: column; justify-content: space-between; }
-    .contact-info h3 { font-size: 24px; color: #38bdf8; margin-bottom: 15px; }
-    .contact-info p { margin: 10px 0; color: #cbd5e1; font-size: 15px; }
-    .social-links { margin-top: 25px; }
-    .social-links a { display: inline-block; margin: 6px 6px 0 0; padding: 10px 16px; background: #1e3a8a; color: #fff; text-decoration: none; border-radius: 6px; font-size: 14px; transition: 0.3s; }
-    .social-links a:hover { background: #38bdf8; color: #0f172a; }
+    .badge-step {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
 
-    form label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; color: #334155; }
-    form input, form select, form textarea { width: 100%; padding: 11px; margin-bottom: 16px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; font-family: inherit; }
-    form input:focus, form select:focus, form textarea:focus { outline: none; border-color: #38bdf8; }
+    /* Comparison strip */
+    .diff-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .diff-col h3 { margin-bottom: 12px; font-size: 1.08rem; }
+    .diff-col ul { list-style: none; color: var(--muted); font-size: 0.93rem; }
+    .diff-col li { margin-bottom: 8px; padding-left: 20px; position: relative; }
+    .diff-col.old li::before { content: "•"; color: #94a3b8; position: absolute; left: 4px; font-weight: bold; }
+    .diff-col.new li::before { content: "✓"; color: var(--accent-dark); position: absolute; left: 0; font-weight: 800; }
 
-    footer { text-align: center; padding: 24px; background: #020617; color: #94a3b8; font-size: 14px; }
+    /* Pricing */
+    .price-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .price-card.featured {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+    .price-val { font-size: 1.75rem; font-weight: 800; color: var(--primary); margin: 10px 0; }
+    .price-val small { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .price-card ul { list-style: none; margin: 12px 0 22px; color: var(--muted); font-size: 0.92rem; }
+    .price-card li { margin-bottom: 7px; }
+    .price-card li::before { content: "✓ "; color: var(--accent-dark); font-weight: 800; }
 
-    @media (max-width: 768px) {
-      header { flex-direction: column; gap: 10px; }
-      nav a { margin: 0 10px; }
-      .hero h1 { font-size: 28px; }
-      .contact-wrapper { grid-template-columns: 1fr; padding: 20px; }
+    .disclaimer {
+      margin-top: 24px;
+      background: var(--accent-soft);
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    /* Roadmap */
+    .phase-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Contact */
+    .cta-box {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 22px;
+      padding: 44px 28px;
+      text-align: center;
+    }
+    .cta-box h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 10px; }
+    .cta-box p { color: #dbeafe; max-width: 580px; margin: 0 auto 24px; }
+    .cta-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+    footer {
+      background: var(--text);
+      color: #94a3b8;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .grid-3, .grid-2, .diff-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">Cap <span>Étude</span></div>
-  <nav>
-    <a href="#services">Services</a>
-    <a href="#destinations">Destinations</a>
-    <a href="#contact">Rendez-vous</a>
-  </nav>
-</header>
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">C</span>
+        <span>CAP ÉTUDES</span>
+      </a>
+      <div class="nav-links">
+        <a href="#solution">Solution</a>
+        <a href="#cibles">Cibles &amp; Pays</a>
+        <a href="#parcours">6 Étapes</a>
+        <a href="#offres">Offres</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="btn btn-accent">Diagnostic gratuit</a>
+    </div>
+  </header>
 
-<div class="hero">
-  <h1>Votre passerelle vers les études à l'étranger</h1>
-  <p>Cap Étude vous accompagne à chaque étape : orientation universitaire, pré-inscription, demande de bourse et préparation du dossier visa.</p>
-  <a href="#contact" class="btn">Prendre un rendez-vous gratuit</a>
-</div>
-
-<section id="services">
-  <h2>Nos Services</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>🎓 Orientation Académique</h3>
-      <p>Étude personnalisée de votre dossier pour choisir la spécialité et l'université adaptées à votre parcours.</p>
-    </div>
-    <div class="card">
-      <h3>📝 Pré-inscription</h3>
-      <p>Préparation, vérification et dépôt de vos candidatures sur les plateformes officielles.</p>
-    </div>
-    <div class="card">
-      <h3>💰 Bourses & Logement</h3>
-      <p>Accompagnement complet pour les dossiers de bourses d'études et recherche d'hébergement étudiant.</p>
-    </div>
-    <div class="card">
-      <h3>🛂 Assistance Visa</h3>
-      <p>Constitution rigoureuse du dossier consulaire et préparation aux entretiens de visa.</p>
-    </div>
-  </div>
-</section>
-
-<section id="destinations">
-  <h2>Nos Destinations</h2>
-  <div class="grid">
-    <div class="card dest-card">
-      <div class="dest-flag">🇮🇹</div>
-      <h3>Italie</h3>
-      <p>Licences et Masters en anglais ou italien, procédures Universitaly et bourses régionales.</p>
-    </div>
-    <div class="card dest-card">
-      <div class="dest-flag">🇩🇪</div>
-      <h3>Allemagne</h3>
-      <p>Études supérieures, Studienkolleg et formations professionnelles (Ausbildung).</p>
-    </div>
-    <div class="card dest-card">
-      <div class="dest-flag">🇫🇷</div>
-      <h3>France & Europe</h3>
-      <p>Procédures Campus France, universités publiques et grandes écoles européennes.</p>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <h2>Demander une consultation</h2>
-  <div class="contact-wrapper">
-    <div class="contact-info">
+  <section class="hero">
+    <div class="hero-grid">
       <div>
-        <h3>Cap Étude</h3>
-        <p>Vous avez un projet d'études à l'étranger ? Contactez-nous directement ou remplissez le formulaire ci-contre.</p>
-        <p>📍 Tunisie</p>
-        <p>📞 +216 xxxxxxxx</p>
-        <p>✉️ contact@cap-etude.tn</p>
+        <span class="pill">Tunisie → France • Allemagne • Italie</span>
+        <h1>Étudier en Europe, avec un accompagnement <span>simple, flexible et à votre mesure</span>.</h1>
+        <p>
+          CAP ÉTUDES est un copilote (conseiller + suivi clair) pour les bacheliers, étudiants en licence et jeunes diplômés : choisissez uniquement l'étape dont vous avez besoin, sans pack imposé.
+        </p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-accent">Demander un diagnostic gratuit</a>
+          <a href="#offres" class="btn btn-light">Découvrir les tarifs</a>
+        </div>
       </div>
-      <div class="social-links">
-        <a href="https://wa.me/216XXXXXXXX" target="_blank">💬 WhatsApp</a>
-        <a href="#" target="_blank">📸 Instagram</a>
-        <a href="#" target="_blank">📘 Facebook</a>
+
+      <div class="hero-panel">
+        <h3>Pourquoi CAP ÉTUDES ?</h3>
+        <div class="kpi">
+          <strong>0 DT pour démarrer</strong>
+          <span>Premier entretien diagnostic (profil + budget) offert.</span>
+        </div>
+        <div class="kpi">
+          <strong>À la carte ou pack complet</strong>
+          <span>Paiement uniquement pour la prestation choisie, sans obligation.</span>
+        </div>
+        <div class="kpi">
+          <strong>Suivi clair &amp; transparent</strong>
+          <span>Visibilité étape par étape, avec l'implication des familles.</span>
+        </div>
       </div>
     </div>
+  </section>
 
-    <form id="rdvForm" onsubmit="envoyerWhatsApp(event)">
-      <label>Nom et Prénom</label>
-      <input type="text" id="nom" placeholder="Ex: Ahmed Ben Ali" required>
+  <section id="solution" class="bg-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Notre solution &amp; différence</span>
+        <h2>Un copilote transparent face aux packs imposés</h2>
+        <p>Né d'un besoin réel d'accompagnement clair et honnête : choisir la bonne formation, construire le bon dossier et suivre chaque étape.</p>
+      </div>
 
-      <label>Numéro WhatsApp / Téléphone</label>
-      <input type="tel" id="tel" placeholder="Ex: +216 20 000 000" required>
+      <div class="diff-box">
+        <div class="diff-col old">
+          <h3 style="color: var(--muted);">Modèle classique souvent contraignant</h3>
+          <ul>
+            <li>Packs complets imposés souvent coûteux et peu lisibles</li>
+            <li>Manque de visibilité sur l'avancement réel du dossier</li>
+            <li>Communication parfois tardive ou floue avec l'étudiant et sa famille</li>
+          </ul>
+        </div>
+        <div class="diff-col new">
+          <h3 style="color: var(--primary);">L'approche CAP ÉTUDES</h3>
+          <ul>
+            <li><strong>1 étape au choix</strong> ou parcours complet, sans pack obligatoire</li>
+            <li><strong>Suivi clair</strong> de chaque étape (profil, documents, candidatures, visa)</li>
+            <li><strong>Tarifs affichés</strong> dès le départ et diagnostic initial gratuit</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <label>Destination souhaitée</label>
-      <select id="pays">
-        <option value="Italie">🇮🇹 Italie</option>
-        <option value="Allemagne">🇩🇪 Allemagne</option>
-        <option value="France">🇫🇷 France</option>
-        <option value="Autre">🌍 Autre destination</option>
-      </select>
+  <section id="cibles">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Cibles &amp; Destinations</span>
+        <h2>À qui s'adresse CAP ÉTUDES ?</h2>
+        <p>Trois profils d'étudiants et trois destinations initiales en Europe, avec un rôle clé accordé aux familles.</p>
+      </div>
 
-      <label>Niveau d'études actuel / Projet</label>
-      <textarea id="message" rows="3" placeholder="Ex: Baccalauréat, Licence, Master..."></textarea>
+      <div class="grid-3" style="margin-bottom: 24px;">
+        <div class="card">
+          <span class="badge-step">PROFIL 01</span>
+          <h3>Bacheliers</h3>
+          <p>Accompagnement pour préparer un projet de Licence en Europe selon le niveau et le budget.</p>
+        </div>
+        <div class="card">
+          <span class="badge-step">PROFIL 02</span>
+          <h3>Étudiants en Licence</h3>
+          <p>Orientation et préparation des candidatures de Master adaptés au parcours académique.</p>
+        </div>
+        <div class="card">
+          <span class="badge-step">PROFIL 03</span>
+          <h3>Jeunes diplômés</h3>
+          <p>Recherche de formations de spécialisation et structuration du dossier de candidature.</p>
+        </div>
+      </div>
 
-      <button type="submit" class="btn" style="width: 100%;">Envoyer via WhatsApp 🚀</button>
-    </form>
-  </div>
-</section>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🇫🇷 France</h3>
+          <p>Orientation, préparation du dossier et accompagnement sur Études en France / Campus France.</p>
+        </div>
+        <div class="card">
+          <h3>🇩🇪 Allemagne</h3>
+          <p>Ciblage des programmes et préparation des candidatures (Université / uni-assist selon le cursus).</p>
+        </div>
+        <div class="card">
+          <h3>🇮🇹 Italie</h3>
+          <p>Choix des universités, préparation du dossier et étapes de pré-inscription (Université + Universitaly si requis).</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<footer>
-  © 2026 Cap Étude — Tous droits réservés.
-</footer>
+  <section id="parcours" class="bg-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Produit &amp; Méthode</span>
+        <h2>Du profil au visa : 6 étapes concrètes</h2>
+        <p>Chaque démarche suit les portails officiels et les règles propres à chaque pays et formation.</p>
+      </div>
 
-<script>
-  function envoyerWhatsApp(e) {
-    e.preventDefault();
-    const nom = document.getElementById('nom').value;
-    const tel = document.getElementById('tel').value;
-    const pays = document.getElementById('pays').value;
-    const msg = document.getElementById('message').value;
-    
-    // بدّل الرقم هذا برقم الواتساب متاع الوكالة (من غير +)
-    const numeroAgence = "00000000"; 
-    
-    const texte = `Bonjour Cap Étude,%0AJe souhaite prendre rendez-vous.%0A- Nom : ${nom}%0A- Tél : ${tel}%0A- Destination : ${pays}%0A- Projet : ${msg}`;
-    window.open(`https://wa.me/${numeroAgence}?text=${texte}`, '_blank');
-  }
-</script>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge-step">01 • PROFIL</span>
+          <h3>Niveau + budget</h3>
+          <p>Cadrage du parcours académique, des objectifs et du budget réaliste.</p>
+        </div>
+        <div class="card">
+          <span class="badge-step">02 • ÉLIGIBILITÉ</span>
+          <h3>Diplôme + langue</h3>
+          <p>Vérification des prérequis d'accès et du niveau linguistique requis.</p>
+        </div>
+        <div class="card">
+          <span class="badge-step">03 • DOCUMENTS</span>
+          <h3>Notes + passeport</h3>
+          <p>Préparation, organisation et vérification des pièces essentielles du dossier.</p>
+        </div>
+        <div class="card">
+          <span class="badge-step">04 • CANDIDATURE</span>
+          <h3>Portail officiel</h3>
+          <p>Soumission et suivi des candidatures selon la procédure du pays choisi.</p>
+        </div>
+        <div class="card">
+          <span class="badge-step">05 • ADMISSION</span>
+          <h3>Réponse + fonds</h3>
+          <p>Suivi des décisions universitaires et préparation des justificatifs financiers.</p>
+        </div>
+        <div class="card">
+          <span class="badge-step">06 • VISA</span>
+          <h3>Dossier + départ</h3>
+          <p>Préparation du dossier consulaire et organisation des étapes de départ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="offres">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Modèle économique</span>
+        <h2>Des offres claires, sans pack obligatoire</h2>
+        <p>Commencez par un diagnostic gratuit, puis choisissez uniquement la prestation souhaitée.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="price-card">
+          <div>
+            <span class="badge-step">ÉTAPE 0</span>
+            <h3>Diagnostic (profil + budget)</h3>
+            <div class="price-val">GRATUIT</div>
+            <p style="color: var(--muted); font-size: 0.92rem;">Premier entretien pour clarifier vos options et votre budget.</p>
+            <ul>
+              <li>Analyse du profil et des objectifs</li>
+              <li>Aperçu des pistes en France, Allemagne ou Italie</li>
+              <li>Aucune obligation d'achat</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-outline">Réserver mon diagnostic</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span class="badge-step">OFFRE 1</span>
+            <h3>Universités (recherche + sélection)</h3>
+            <div class="price-val">120 DT <small>/ estimation</small></div>
+            <p style="color: var(--muted); font-size: 0.92rem;">Sélection ciblée de formations adaptées à votre profil.</p>
+            <ul>
+              <li>Liste de programmes pertinents</li>
+              <li>Vérification des critères d'éligibilité</li>
+              <li>Repères sur les échéances</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-primary">Choisir cette offre</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span class="badge-step">OFFRE 2</span>
+            <h3>Candidature (préparation du dossier)</h3>
+            <div class="price-val">450 DT <small>/ estimation</small></div>
+            <p style="color: var(--muted); font-size: 0.92rem;">Structuration et préparation complète de votre dossier de candidature.</p>
+            <ul>
+              <li>Organisation et relecture des pièces</li>
+              <li>Aide à la préparation des documents requis</li>
+              <li>Accompagnement sur la soumission</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-primary">Choisir cette offre</a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <span class="phase-tag">PACK COMPLET + VISA SUR DEVIS</span>
+            <h3>Étapes 1 à 3 (850 DT*) + Visa (sur devis)</h3>
+            <div class="price-val">850 DT* <small>/ pack étapes 1 à 3</small></div>
+            <p style="color: var(--muted); font-size: 0.92rem;">Pour un accompagnement continu de la sélection des universités à la candidature, avec préparation visa sur devis après admission.</p>
+            <ul>
+              <li>Recherche d'universités + préparation du dossier</li>
+              <li>Suivi régulier à chaque étape</li>
+              <li>Étape 3 (Visa) proposée sur devis après admission</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-accent">Demander le pack complet</a>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        * Tarifs indicatifs en phase de lancement, susceptibles d'être ajustés. Sans garantie d'admission ni de visa : les décisions finales appartiennent exclusivement aux universités et autorités consulaires compétentes.
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="bg-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Plan de lancement (12 mois)</span>
+        <h2>Une mise en œuvre progressive et testée sur le terrain</h2>
+        <p>Valider le service auprès d'un groupe pilote avant de déployer la communication à plus large échelle.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="phase-tag">MOIS 1–2 • 01 COMPRENDRE</span>
+          <h3>Écouter &amp; tester les besoins</h3>
+          <p>Recueillir les retours des étudiants et familles sur leurs blocages et attentes réelles.</p>
+        </div>
+        <div class="card">
+          <span class="phase-tag">MOIS 3–4 • 02 CONSTRUIRE</span>
+          <h3>Structurer les offres &amp; le suivi</h3>
+          <p>Finaliser les offres à la carte, le site et les outils de suivi client.</p>
+        </div>
+        <div class="card">
+          <span class="phase-tag">MOIS 5–6 • 03 TESTER</span>
+          <h3>Pilote (10–20 étudiants)</h3>
+          <p>Tester l'accompagnement avec 10 à 20 étudiants et améliorer le service.</p>
+        </div>
+        <div class="card">
+          <span class="phase-tag">MOIS 7–12 • 04 LANCER</span>
+          <h3>Déploiement &amp; premiers clients</h3>
+          <p>Campagnes TikTok, Instagram et campus pour développer l'activité durablement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Prêt à démarrer avec un diagnostic gratuit ?</h2>
+        <p>Échangez directement avec CAP ÉTUDES pour évaluer votre profil, votre budget et les étapes adaptées à votre projet.</p>
+        <div class="cta-actions">
+          <a href="https://wa.me/21627215136?text=Bonjour%20CAP%20%C3%89TUDES%2C%20je%20souhaite%20un%20diagnostic%20gratuit." target="_blank" class="btn btn-accent">Contacter sur WhatsApp</a>
+          <a href="mailto:rassashadil14@gmail.com?subject=Diagnostic%20gratuit%20-%20CAP%20%C3%89TUDES" class="btn btn-light">Envoyer un e-mail</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>CAP ÉTUDES</strong> — Votre avenir, votre choix. • Fondée par Hadil Rassas</p>
+  </footer>
 
 </body>
 </html>
