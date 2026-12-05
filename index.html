@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP ÉTUDES — Étudier en Europe, à votre mesure</title>
+  <title>CAP ÉTUDES — Votre cap vers l'université en Europe</title>
   <style>
     :root {
       --primary: #0e4194;
-      --primary-dark: #092b63;
+      --primary-dark: #08285e;
       --primary-soft: #eff6ff;
       --accent: #f97316;
       --accent-dark: #ea580c;
@@ -18,7 +18,7 @@
       --muted: #475569;
       --border: #e2e8f0;
       --radius: 16px;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,12 +35,12 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: auto;
       padding: 13px 20px;
       display: flex;
@@ -79,7 +79,7 @@
       top: -2px;
       right: -2px;
     }
-    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
@@ -97,12 +97,13 @@
       padding: 11px 20px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-decoration: none;
       border: none;
       cursor: pointer;
       transition: all 0.2s ease;
     }
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; border-radius: 8px; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-accent { background: var(--accent); color: #fff; }
@@ -120,39 +121,39 @@
     .hero {
       background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 65%, #1e3a8a 100%);
       color: #fff;
-      padding: 78px 20px;
+      padding: 80px 20px;
     }
     .hero-grid {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: auto;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 36px;
+      gap: 38px;
       align-items: center;
     }
     .pill {
       display: inline-block;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 5px 13px;
+      padding: 5px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
       margin-bottom: 16px;
     }
     .hero h1 {
-      font-size: clamp(2rem, 4vw, 3.05rem);
+      font-size: clamp(2.05rem, 4vw, 3.1rem);
       line-height: 1.15;
       margin-bottom: 16px;
     }
     .hero h1 span { color: #fdba74; }
-    .hero p { color: #e2e8f0; font-size: 1.04rem; margin-bottom: 26px; max-width: 590px; }
+    .hero p { color: #e2e8f0; font-size: 1.05rem; margin-bottom: 26px; max-width: 600px; }
     .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
     .hero-panel {
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 20px;
-      padding: 24px;
+      padding: 26px;
     }
     .hero-panel h3 { color: #fed7aa; font-size: 1.05rem; margin-bottom: 16px; }
     .kpi {
@@ -161,14 +162,14 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
     .kpi:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .kpi strong { display: block; font-size: 1.25rem; }
-    .kpi span { font-size: 0.86rem; color: #cbd5e1; }
+    .kpi strong { display: block; font-size: 1.2rem; }
+    .kpi span { font-size: 0.87rem; color: #cbd5e1; }
 
     /* Sections */
-    section { padding: 70px 20px; }
+    section { padding: 72px 20px; }
     .bg-soft { background: var(--bg-soft); }
-    .container { max-width: 1140px; margin: auto; }
-    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .container { max-width: 1160px; margin: auto; }
+    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 46px; }
     .sec-tag {
       display: inline-block;
       color: var(--accent-dark);
@@ -178,7 +179,7 @@
       text-transform: uppercase;
       margin-bottom: 8px;
     }
-    .sec-head h2 { color: var(--primary); font-size: clamp(1.55rem, 3vw, 2.2rem); margin-bottom: 10px; }
+    .sec-head h2 { color: var(--primary); font-size: clamp(1.6rem, 3vw, 2.25rem); margin-bottom: 10px; }
     .sec-head p { color: var(--muted); }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -190,11 +191,14 @@
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08); }
     .card h3 { color: var(--primary); font-size: 1.12rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.94rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
 
     .badge-step {
       display: inline-block;
@@ -205,22 +209,34 @@
       padding: 4px 10px;
       border-radius: 8px;
       margin-bottom: 10px;
+      align-self: flex-start;
+    }
+    .badge-accent {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      align-self: flex-start;
     }
 
-    /* Comparison strip */
+    /* Comparison */
     .diff-box {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
+      border-radius: 20px;
+      padding: 30px;
       box-shadow: var(--shadow);
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      gap: 28px;
     }
-    .diff-col h3 { margin-bottom: 12px; font-size: 1.08rem; }
-    .diff-col ul { list-style: none; color: var(--muted); font-size: 0.93rem; }
-    .diff-col li { margin-bottom: 8px; padding-left: 20px; position: relative; }
+    .diff-col h3 { margin-bottom: 14px; font-size: 1.1rem; }
+    .diff-col ul { list-style: none; color: var(--muted); font-size: 0.94rem; }
+    .diff-col li { margin-bottom: 10px; padding-left: 22px; position: relative; }
     .diff-col.old li::before { content: "•"; color: #94a3b8; position: absolute; left: 4px; font-weight: bold; }
     .diff-col.new li::before { content: "✓"; color: var(--accent-dark); position: absolute; left: 0; font-weight: 800; }
 
@@ -242,7 +258,7 @@
     .price-val { font-size: 1.75rem; font-weight: 800; color: var(--primary); margin: 10px 0; }
     .price-val small { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
     .price-card ul { list-style: none; margin: 12px 0 22px; color: var(--muted); font-size: 0.92rem; }
-    .price-card li { margin-bottom: 7px; }
+    .price-card li { margin-bottom: 8px; }
     .price-card li::before { content: "✓ "; color: var(--accent-dark); font-weight: 800; }
 
     .disclaimer {
@@ -256,29 +272,104 @@
       text-align: center;
     }
 
-    /* Roadmap */
-    .phase-tag {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
+    /* Form & Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
     }
-
-    /* Contact */
-    .cta-box {
+    .info-panel {
       background: var(--primary);
       color: #fff;
-      border-radius: 22px;
-      padding: 44px 28px;
-      text-align: center;
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
     }
-    .cta-box h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 10px; }
-    .cta-box p { color: #dbeafe; max-width: 580px; margin: 0 auto 24px; }
-    .cta-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .info-panel h3 { font-size: 1.45rem; margin-bottom: 12px; }
+    .info-panel p { color: #dbeafe; font-size: 0.95rem; margin-bottom: 20px; }
+    .info-list { list-style: none; color: #eff6ff; font-size: 0.92rem; margin-bottom: 24px; }
+    .info-list li { margin-bottom: 10px; }
+
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .form-group { margin-bottom: 14px; display: flex; flex-direction: column; }
+    .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .form-status {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-top h3 { color: var(--primary); font-size: 1.2rem; }
+    .close-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
 
     footer {
       background: var(--text);
@@ -288,8 +379,8 @@
       font-size: 0.88rem;
     }
 
-    @media (max-width: 920px) {
-      .hero-grid, .grid-3, .grid-2, .diff-box { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .hero-grid, .grid-3, .grid-2, .diff-box, .contact-grid, .form-row { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
@@ -303,14 +394,13 @@
         <span>CAP ÉTUDES</span>
       </a>
       <div class="nav-links">
-        <a href="#solution">Solution</a>
-        <a href="#cibles">Cibles &amp; Pays</a>
-        <a href="#parcours">6 Étapes</a>
+        <a href="#approche">Approche</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#parcours">Parcours</a>
         <a href="#offres">Offres</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#contact">Contact</a>
+        <a href="#demande">Demande</a>
       </div>
-      <a href="#contact" class="btn btn-accent">Diagnostic gratuit</a>
+      <button type="button" class="btn btn-accent" onclick="openStepModal('0. Diagnostic gratuit (profil + budget)')">Diagnostic gratuit</button>
     </div>
   </header>
 
@@ -318,101 +408,97 @@
     <div class="hero-grid">
       <div>
         <span class="pill">Tunisie → France • Allemagne • Italie</span>
-        <h1>Étudier en Europe, avec un accompagnement <span>simple, flexible et à votre mesure</span>.</h1>
+        <h1>Transformez votre projet d'études en Europe en un <span>parcours clair et maîtrisé</span>.</h1>
         <p>
-          CAP ÉTUDES est un copilote (conseiller + suivi clair) pour les bacheliers, étudiants en licence et jeunes diplômés : choisissez uniquement l'étape dont vous avez besoin, sans pack imposé.
+          CAP ÉTUDES agit comme un véritable copilote pour les bacheliers, étudiants en licence et jeunes diplômés : choisissez uniquement l'étape dont vous avez besoin, avec une visibilité totale et sans pack imposé.
         </p>
         <div class="hero-btns">
-          <a href="#contact" class="btn btn-accent">Demander un diagnostic gratuit</a>
-          <a href="#offres" class="btn btn-light">Découvrir les tarifs</a>
+          <button type="button" class="btn btn-accent" onclick="openStepModal('0. Diagnostic gratuit (profil + budget)')">Démarrer mon diagnostic gratuit</button>
+          <a href="#offres" class="btn btn-light">Découvrir les offres</a>
         </div>
       </div>
 
       <div class="hero-panel">
-        <h3>Pourquoi CAP ÉTUDES ?</h3>
+        <h3>Pourquoi choisir CAP ÉTUDES ?</h3>
         <div class="kpi">
-          <strong>0 DT pour démarrer</strong>
-          <span>Premier entretien diagnostic (profil + budget) offert.</span>
+          <strong>Diagnostic offert (0 DT)</strong>
+          <span>Un premier échange clair pour cadrer profil, objectifs et budget.</span>
         </div>
         <div class="kpi">
-          <strong>À la carte ou pack complet</strong>
-          <span>Paiement uniquement pour la prestation choisie, sans obligation.</span>
+          <strong>Liberté à la carte</strong>
+          <span>Une étape ciblée ou un accompagnement global, sans obligation.</span>
         </div>
         <div class="kpi">
-          <strong>Suivi clair &amp; transparent</strong>
-          <span>Visibilité étape par étape, avec l'implication des familles.</span>
+          <strong>Transparence &amp; rigueur</strong>
+          <span>Chaque étape est structurée, avec l'implication des familles.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="solution" class="bg-soft">
+  <section id="approche" class="bg-soft">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-tag">Notre solution &amp; différence</span>
-        <h2>Un copilote transparent face aux packs imposés</h2>
-        <p>Né d'un besoin réel d'accompagnement clair et honnête : choisir la bonne formation, construire le bon dossier et suivre chaque étape.</p>
+        <span class="sec-tag">Notre approche</span>
+        <h2>Un accompagnement humain, lisible et orienté résultats</h2>
+        <p>Conçu pour lever les zones d'ombre, éviter les dépenses superflues et donner à chaque étudiant et sa famille les bons repères au bon moment.</p>
       </div>
 
       <div class="diff-box">
         <div class="diff-col old">
-          <h3 style="color: var(--muted);">Modèle classique souvent contraignant</h3>
+          <h3 style="color: var(--muted);">Ce que redoutent souvent les étudiants</h3>
           <ul>
-            <li>Packs complets imposés souvent coûteux et peu lisibles</li>
-            <li>Manque de visibilité sur l'avancement réel du dossier</li>
-            <li>Communication parfois tardive ou floue avec l'étudiant et sa famille</li>
+            <li>Des formules globales imposées, coûteuses et peu détaillées</li>
+            <li>Un manque de clarté sur l'avancement réel du dossier</li>
+            <li>Des informations approximatives qui font perdre un temps précieux</li>
           </ul>
         </div>
         <div class="diff-col new">
-          <h3 style="color: var(--primary);">L'approche CAP ÉTUDES</h3>
+          <h3 style="color: var(--primary);">La promesse CAP ÉTUDES</h3>
           <ul>
-            <li><strong>1 étape au choix</strong> ou parcours complet, sans pack obligatoire</li>
-            <li><strong>Suivi clair</strong> de chaque étape (profil, documents, candidatures, visa)</li>
-            <li><strong>Tarifs affichés</strong> dès le départ et diagnostic initial gratuit</li>
+            <li><strong>Choix à la carte :</strong> sélectionnez une seule étape ou un parcours complet</li>
+            <li><strong>Clarté à chaque étape :</strong> objectifs précis, exigences vérifiées et suivi régulier</li>
+            <li><strong>Tarifs lisibles :</strong> diagnostic gratuit au départ et prestations annoncées clairement</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="cibles">
+  <section id="destinations">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-tag">Cibles &amp; Destinations</span>
-        <h2>À qui s'adresse CAP ÉTUDES ?</h2>
-        <p>Trois profils d'étudiants et trois destinations initiales en Europe, avec un rôle clé accordé aux familles.</p>
-      </div>
-
-      <div class="grid-3" style="margin-bottom: 24px;">
-        <div class="card">
-          <span class="badge-step">PROFIL 01</span>
-          <h3>Bacheliers</h3>
-          <p>Accompagnement pour préparer un projet de Licence en Europe selon le niveau et le budget.</p>
-        </div>
-        <div class="card">
-          <span class="badge-step">PROFIL 02</span>
-          <h3>Étudiants en Licence</h3>
-          <p>Orientation et préparation des candidatures de Master adaptés au parcours académique.</p>
-        </div>
-        <div class="card">
-          <span class="badge-step">PROFIL 03</span>
-          <h3>Jeunes diplômés</h3>
-          <p>Recherche de formations de spécialisation et structuration du dossier de candidature.</p>
-        </div>
+        <span class="sec-tag">Destinations &amp; Profils</span>
+        <h2>Trois destinations clés, adaptées à votre niveau</h2>
+        <p>Pour les bacheliers (Licence), étudiants en licence (Master) et jeunes diplômés (spécialisation), avec un accompagnement attentif aux attentes des familles.</p>
       </div>
 
       <div class="grid-3">
         <div class="card">
-          <h3>🇫🇷 France</h3>
-          <p>Orientation, préparation du dossier et accompagnement sur Études en France / Campus France.</p>
+          <div>
+            <span class="badge-step">DESTINATION 01</span>
+            <h3>🇫🇷 France</h3>
+            <p>Ciblage des formations pertinentes, structuration du dossier académique et repères sur les démarches Études en France / Campus France.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openStepModal('Destination : France — Orientation & Candidature')">Demander un accompagnement France</button>
         </div>
+
         <div class="card">
-          <h3>🇩🇪 Allemagne</h3>
-          <p>Ciblage des programmes et préparation des candidatures (Université / uni-assist selon le cursus).</p>
+          <div>
+            <span class="badge-step">DESTINATION 02</span>
+            <h3>🇩🇪 Allemagne</h3>
+            <p>Identification des programmes adaptés, vérification des prérequis académiques et linguistiques, et préparation des dossiers (Université / uni-assist).</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openStepModal('Destination : Allemagne — Orientation & Candidature')">Demander un accompagnement Allemagne</button>
         </div>
+
         <div class="card">
-          <h3>🇮🇹 Italie</h3>
-          <p>Choix des universités, préparation du dossier et étapes de pré-inscription (Université + Universitaly si requis).</p>
+          <div>
+            <span class="badge-step">DESTINATION 03</span>
+            <h3>🇮🇹 Italie</h3>
+            <p>Sélection des universités, préparation du dossier et accompagnement sur les étapes de pré-inscription (Université + Universitaly si requis).</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openStepModal('Destination : Italie — Orientation & Candidature')">Demander un accompagnement Italie</button>
         </div>
       </div>
     </div>
@@ -421,41 +507,64 @@
   <section id="parcours" class="bg-soft">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-tag">Produit &amp; Méthode</span>
-        <h2>Du profil au visa : 6 étapes concrètes</h2>
-        <p>Chaque démarche suit les portails officiels et les règles propres à chaque pays et formation.</p>
+        <span class="sec-tag">Méthode en 6 étapes</span>
+        <h2>Un parcours structuré, du premier échange jusqu'au départ</h2>
+        <p>Chaque étape répond à un besoin concret sur les portails officiels et les règles propres à chaque pays.</p>
       </div>
 
       <div class="grid-3">
         <div class="card">
-          <span class="badge-step">01 • PROFIL</span>
-          <h3>Niveau + budget</h3>
-          <p>Cadrage du parcours académique, des objectifs et du budget réaliste.</p>
+          <div>
+            <span class="badge-step">ÉTAPE 01 • PROFIL</span>
+            <h3>Niveau + budget</h3>
+            <p>Clarification de votre parcours académique, de vos ambitions et d'un budget réaliste.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openStepModal('Étape 01 : Profil (Niveau + budget)')">Remplir pour l'étape 01</button>
         </div>
+
         <div class="card">
-          <span class="badge-step">02 • ÉLIGIBILITÉ</span>
-          <h3>Diplôme + langue</h3>
-          <p>Vérification des prérequis d'accès et du niveau linguistique requis.</p>
+          <div>
+            <span class="badge-step">ÉTAPE 02 • ÉLIGIBILITÉ</span>
+            <h3>Diplôme + langue</h3>
+            <p>Vérification de la cohérence du diplôme, des prérequis et du niveau de langue exigé.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openStepModal('Étape 02 : Éligibilité (Diplôme + langue)')">Remplir pour l'étape 02</button>
         </div>
+
         <div class="card">
-          <span class="badge-step">03 • DOCUMENTS</span>
-          <h3>Notes + passeport</h3>
-          <p>Préparation, organisation et vérification des pièces essentielles du dossier.</p>
+          <div>
+            <span class="badge-step">ÉTAPE 03 • DOCUMENTS</span>
+            <h3>Notes + passeport</h3>
+            <p>Mise en ordre, relecture et préparation des pièces clés de votre dossier.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openStepModal('Étape 03 : Documents (Notes + passeport)')">Remplir pour l'étape 03</button>
         </div>
+
         <div class="card">
-          <span class="badge-step">04 • CANDIDATURE</span>
-          <h3>Portail officiel</h3>
-          <p>Soumission et suivi des candidatures selon la procédure du pays choisi.</p>
+          <div>
+            <span class="badge-step">ÉTAPE 04 • CANDIDATURE</span>
+            <h3>Portail officiel</h3>
+            <p>Accompagnement méthodique sur les dépôts de candidature selon le pays visé.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openStepModal('Étape 04 : Candidature (Portail officiel)')">Remplir pour l'étape 04</button>
         </div>
+
         <div class="card">
-          <span class="badge-step">05 • ADMISSION</span>
-          <h3>Réponse + fonds</h3>
-          <p>Suivi des décisions universitaires et préparation des justificatifs financiers.</p>
+          <div>
+            <span class="badge-step">ÉTAPE 05 • ADMISSION</span>
+            <h3>Réponse + fonds</h3>
+            <p>Suivi des retours universitaires et cadrage des justificatifs financiers requis.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openStepModal('Étape 05 : Admission (Réponse + fonds)')">Remplir pour l'étape 05</button>
         </div>
+
         <div class="card">
-          <span class="badge-step">06 • VISA</span>
-          <h3>Dossier + départ</h3>
-          <p>Préparation du dossier consulaire et organisation des étapes de départ.</p>
+          <div>
+            <span class="badge-step">ÉTAPE 06 • VISA</span>
+            <h3>Dossier + départ</h3>
+            <p>Structuration du dossier consulaire et préparation sereine des étapes de départ.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openStepModal('Étape 06 : Visa (Dossier + départ)')">Remplir pour l'étape 06</button>
         </div>
       </div>
     </div>
@@ -464,128 +573,299 @@
   <section id="offres">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-tag">Modèle économique</span>
-        <h2>Des offres claires, sans pack obligatoire</h2>
-        <p>Commencez par un diagnostic gratuit, puis choisissez uniquement la prestation souhaitée.</p>
+        <span class="sec-tag">Offres à la carte</span>
+        <h2>Payez uniquement pour l'étape choisie, sans pack imposé</h2>
+        <p>Débutez par un diagnostic gratuit puis sélectionnez la formule adaptée à votre avancement.</p>
       </div>
 
       <div class="grid-2">
         <div class="price-card">
           <div>
-            <span class="badge-step">ÉTAPE 0</span>
+            <span class="badge-accent">ÉTAPE 0 • DÉMARRAGE</span>
             <h3>Diagnostic (profil + budget)</h3>
             <div class="price-val">GRATUIT</div>
-            <p style="color: var(--muted); font-size: 0.92rem;">Premier entretien pour clarifier vos options et votre budget.</p>
+            <p style="color: var(--muted); font-size: 0.92rem;">Un premier échange clair pour évaluer votre situation et vos options.</p>
             <ul>
-              <li>Analyse du profil et des objectifs</li>
-              <li>Aperçu des pistes en France, Allemagne ou Italie</li>
-              <li>Aucune obligation d'achat</li>
+              <li>Analyse du profil académique et des objectifs</li>
+              <li>Orientation vers France, Allemagne ou Italie</li>
+              <li>Recommandation honnête sans engagement</li>
             </ul>
           </div>
-          <a href="#contact" class="btn btn-outline">Réserver mon diagnostic</a>
+          <button type="button" class="btn btn-outline" onclick="openStepModal('0. Diagnostic (profil + budget) — GRATUIT')">Demander mon diagnostic gratuit</button>
         </div>
 
         <div class="price-card">
           <div>
-            <span class="badge-step">OFFRE 1</span>
+            <span class="badge-step">OFFRE 1 • ORIENTATION</span>
             <h3>Universités (recherche + sélection)</h3>
             <div class="price-val">120 DT <small>/ estimation</small></div>
-            <p style="color: var(--muted); font-size: 0.92rem;">Sélection ciblée de formations adaptées à votre profil.</p>
+            <p style="color: var(--muted); font-size: 0.92rem;">Une sélection ciblée de programmes cohérents avec votre profil.</p>
             <ul>
-              <li>Liste de programmes pertinents</li>
-              <li>Vérification des critères d'éligibilité</li>
-              <li>Repères sur les échéances</li>
+              <li>Liste de formations pertinentes</li>
+              <li>Vérification des critères d'accès</li>
+              <li>Repères clés sur le calendrier</li>
             </ul>
           </div>
-          <a href="#contact" class="btn btn-primary">Choisir cette offre</a>
+          <button type="button" class="btn btn-primary" onclick="openStepModal('1. Universités (recherche + sélection) — 120 DT*')">Choisir cette offre (120 DT*)</button>
         </div>
 
         <div class="price-card">
           <div>
-            <span class="badge-step">OFFRE 2</span>
+            <span class="badge-step">OFFRE 2 • DOSSIER</span>
             <h3>Candidature (préparation du dossier)</h3>
             <div class="price-val">450 DT <small>/ estimation</small></div>
-            <p style="color: var(--muted); font-size: 0.92rem;">Structuration et préparation complète de votre dossier de candidature.</p>
+            <p style="color: var(--muted); font-size: 0.92rem;">Un dossier soigné, structuré et prêt pour la candidature.</p>
             <ul>
               <li>Organisation et relecture des pièces</li>
               <li>Aide à la préparation des documents requis</li>
-              <li>Accompagnement sur la soumission</li>
+              <li>Accompagnement sur la candidature</li>
             </ul>
           </div>
-          <a href="#contact" class="btn btn-primary">Choisir cette offre</a>
+          <button type="button" class="btn btn-primary" onclick="openStepModal('2. Candidature (préparation du dossier) — 450 DT*')">Choisir cette offre (450 DT*)</button>
         </div>
 
         <div class="price-card featured">
           <div>
-            <span class="phase-tag">PACK COMPLET + VISA SUR DEVIS</span>
-            <h3>Étapes 1 à 3 (850 DT*) + Visa (sur devis)</h3>
-            <div class="price-val">850 DT* <small>/ pack étapes 1 à 3</small></div>
-            <p style="color: var(--muted); font-size: 0.92rem;">Pour un accompagnement continu de la sélection des universités à la candidature, avec préparation visa sur devis après admission.</p>
+            <span class="badge-accent">OFFRE 3 &amp; PACK GLOBAL</span>
+            <h3>Pack complet (Étapes 1 à 3 : 850 DT*) + Visa (sur devis)</h3>
+            <div class="price-val">850 DT* <small>/ étapes 1 à 3 • Visa sur devis</small></div>
+            <p style="color: var(--muted); font-size: 0.92rem;">Un suivi continu de la sélection des universités à la candidature, avec préparation visa proposée sur devis après admission.</p>
             <ul>
               <li>Recherche d'universités + préparation du dossier</li>
-              <li>Suivi régulier à chaque étape</li>
-              <li>Étape 3 (Visa) proposée sur devis après admission</li>
+              <li>Suivi attentif à chaque étape</li>
+              <li>Étape Visa (3) sur devis selon le dossier après admission</li>
             </ul>
           </div>
-          <a href="#contact" class="btn btn-accent">Demander le pack complet</a>
+          <button type="button" class="btn btn-accent" onclick="openStepModal('Pack complet (Étapes 1 à 3 : 850 DT*) + Visa (sur devis)')">Choisir le pack / Demander un devis Visa</button>
         </div>
       </div>
 
       <div class="disclaimer">
-        * Tarifs indicatifs en phase de lancement, susceptibles d'être ajustés. Sans garantie d'admission ni de visa : les décisions finales appartiennent exclusivement aux universités et autorités consulaires compétentes.
+        * Tarifs indicatifs en phase de lancement, susceptibles d'être ajustés. Aucune garantie d'admission ni de visa ne peut être donnée : les décisions finales relèvent exclusivement des universités et autorités consulaires compétentes.
       </div>
     </div>
   </section>
 
-  <section id="roadmap" class="bg-soft">
+  <section id="demande" class="bg-soft">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-tag">Plan de lancement (12 mois)</span>
-        <h2>Une mise en œuvre progressive et testée sur le terrain</h2>
-        <p>Valider le service auprès d'un groupe pilote avant de déployer la communication à plus large échelle.</p>
+        <span class="sec-tag">Formulaire d'accompagnement</span>
+        <h2>Démarrez votre démarche en quelques secondes</h2>
+        <p>Renseignez votre étape ou offre souhaitée : votre demande est mise en forme instantanément pour WhatsApp ou e-mail.</p>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <span class="phase-tag">MOIS 1–2 • 01 COMPRENDRE</span>
-          <h3>Écouter &amp; tester les besoins</h3>
-          <p>Recueillir les retours des étudiants et familles sur leurs blocages et attentes réelles.</p>
+      <div class="contact-grid">
+        <div class="info-panel">
+          <h3>Un échange direct et sans pression</h3>
+          <p>Que vous souhaitiez un diagnostic gratuit, une étape précise ou un devis visa, nous vous répondons avec clarté et transparence.</p>
+          <ul class="info-list">
+            <li>✓ Réponse claire et structurée</li>
+            <li>✓ Choix libre : à la carte ou pack complet</li>
+            <li>✓ Accompagnement ouvert aux étudiants et parents</li>
+          </ul>
+          <a href="https://wa.me/21627215136?text=Bonjour%20CAP%20%C3%89TUDES%2C%20je%20souhaite%20un%20diagnostic%20gratuit." target="_blank" class="btn btn-accent" style="width:100%;">WhatsApp direct</a>
         </div>
-        <div class="card">
-          <span class="phase-tag">MOIS 3–4 • 02 CONSTRUIRE</span>
-          <h3>Structurer les offres &amp; le suivi</h3>
-          <p>Finaliser les offres à la carte, le site et les outils de suivi client.</p>
-        </div>
-        <div class="card">
-          <span class="phase-tag">MOIS 5–6 • 03 TESTER</span>
-          <h3>Pilote (10–20 étudiants)</h3>
-          <p>Tester l'accompagnement avec 10 à 20 étudiants et améliorer le service.</p>
-        </div>
-        <div class="card">
-          <span class="phase-tag">MOIS 7–12 • 04 LANCER</span>
-          <h3>Déploiement &amp; premiers clients</h3>
-          <p>Campagnes TikTok, Instagram et campus pour développer l'activité durablement.</p>
+
+        <div class="form-card">
+          <form id="mainForm" onsubmit="handleFormSubmit(event, 'main')">
+            <div class="form-group">
+              <label for="mainStep">Étape ou offre sélectionnée *</label>
+              <select id="mainStep" required>
+                <option value="0. Diagnostic (profil + budget) — GRATUIT">0. Diagnostic (profil + budget) — GRATUIT</option>
+                <option value="1. Universités (recherche + sélection) — 120 DT*">1. Universités (recherche + sélection) — 120 DT*</option>
+                <option value="2. Candidature (préparation du dossier) — 450 DT*">2. Candidature (préparation du dossier) — 450 DT*</option>
+                <option value="3. Visa (préparation après admission) — Sur devis">3. Visa (préparation après admission) — Sur devis</option>
+                <option value="Pack complet (Étapes 1 à 3 : 850 DT*) + Visa (sur devis)">Pack complet (Étapes 1 à 3 : 850 DT*) + Visa (sur devis)</option>
+                <option value="Étape 01 : Profil (Niveau + budget)">Étape 01 : Profil (Niveau + budget)</option>
+                <option value="Étape 02 : Éligibilité (Diplôme + langue)">Étape 02 : Éligibilité (Diplôme + langue)</option>
+                <option value="Étape 03 : Documents (Notes + passeport)">Étape 03 : Documents (Notes + passeport)</option>
+                <option value="Étape 04 : Candidature (Portail officiel)">Étape 04 : Candidature (Portail officiel)</option>
+                <option value="Étape 05 : Admission (Réponse + fonds)">Étape 05 : Admission (Réponse + fonds)</option>
+                <option value="Étape 06 : Visa (Dossier + départ)">Étape 06 : Visa (Dossier + départ)</option>
+                <option value="Destination : France — Orientation & Candidature">Destination : France — Orientation &amp; Candidature</option>
+                <option value="Destination : Allemagne — Orientation & Candidature">Destination : Allemagne — Orientation &amp; Candidature</option>
+                <option value="Destination : Italie — Orientation & Candidature">Destination : Italie — Orientation &amp; Candidature</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="mainName">Nom et prénom *</label>
+                <input type="text" id="mainName" placeholder="Ex. Youssef Ben Ali" required />
+              </div>
+              <div class="form-group">
+                <label for="mainPhone">Téléphone / WhatsApp *</label>
+                <input type="tel" id="mainPhone" placeholder="Ex. +216 20 000 000" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="mainLevel">Niveau actuel *</label>
+                <select id="mainLevel" required>
+                  <option value="Bachelier (Licence)">Bachelier (Licence)</option>
+                  <option value="Étudiant en Licence (Master)">Étudiant en Licence (Master)</option>
+                  <option value="Jeune diplômé (Spécialisation)">Jeune diplômé (Spécialisation)</option>
+                  <option value="Parent / Famille">Parent / Famille</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="mainDest">Destination visée *</label>
+                <select id="mainDest" required>
+                  <option value="Italie">Italie</option>
+                  <option value="Allemagne">Allemagne</option>
+                  <option value="France">France</option>
+                  <option value="À définir lors du diagnostic">À définir lors du diagnostic</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="mainNotes">Précisions (filière, langue, budget ou questions)</label>
+              <textarea id="mainNotes" rows="3" placeholder="Partagez brièvement votre situation ou ce que vous souhaitez vérifier..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" name="channel" value="whatsapp" class="btn btn-accent">Envoyer via WhatsApp</button>
+              <button type="submit" name="channel" value="email" class="btn btn-primary">Envoyer par e-mail</button>
+            </div>
+            <div id="mainStatus" class="form-status"></div>
+          </form>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="container">
-      <div class="cta-box">
-        <h2>Prêt à démarrer avec un diagnostic gratuit ?</h2>
-        <p>Échangez directement avec CAP ÉTUDES pour évaluer votre profil, votre budget et les étapes adaptées à votre projet.</p>
-        <div class="cta-actions">
-          <a href="https://wa.me/21627215136?text=Bonjour%20CAP%20%C3%89TUDES%2C%20je%20souhaite%20un%20diagnostic%20gratuit." target="_blank" class="btn btn-accent">Contacter sur WhatsApp</a>
-          <a href="mailto:rassashadil14@gmail.com?subject=Diagnostic%20gratuit%20-%20CAP%20%C3%89TUDES" class="btn btn-light">Envoyer un e-mail</a>
-        </div>
+  <!-- Modal Form for Specific Step / Offer -->
+  <div id="stepModal" class="modal-backdrop" onclick="closeOnBackdrop(event)">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>Formulaire CAP ÉTUDES</h3>
+        <button type="button" class="close-btn" onclick="closeStepModal()" aria-label="Fermer">×</button>
       </div>
+      <form id="modalForm" onsubmit="handleFormSubmit(event, 'modal')">
+        <div class="form-group">
+          <label for="modalStep">Étape / Offre choisie</label>
+          <input type="text" id="modalStep" readonly style="background:#f8fafc; font-weight:700; color:var(--primary);" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modalName">Nom et prénom *</label>
+            <input type="text" id="modalName" placeholder="Votre nom complet" required />
+          </div>
+          <div class="form-group">
+            <label for="modalPhone">Téléphone / WhatsApp *</label>
+            <input type="tel" id="modalPhone" placeholder="+216 ..." required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modalLevel">Niveau *</label>
+            <select id="modalLevel" required>
+              <option value="Bachelier (Licence)">Bachelier (Licence)</option>
+              <option value="Étudiant en Licence (Master)">Étudiant en Licence (Master)</option>
+              <option value="Jeune diplômé (Spécialisation)">Jeune diplômé (Spécialisation)</option>
+              <option value="Parent / Famille">Parent / Famille</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="modalDest">Destination *</label>
+            <select id="modalDest" required>
+              <option value="Italie">Italie</option>
+              <option value="Allemagne">Allemagne</option>
+              <option value="France">France</option>
+              <option value="À définir">À définir</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="modalNotes">Détails utiles pour cette étape</label>
+          <textarea id="modalNotes" rows="3" placeholder="Ex. Master visé, niveau de langue, documents déjà prêts..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" name="channel" value="whatsapp" class="btn btn-accent">Envoyer sur WhatsApp</button>
+          <button type="submit" name="channel" value="email" class="btn btn-primary">Envoyer par e-mail</button>
+        </div>
+        <div id="modalStatus" class="form-status"></div>
+      </form>
     </div>
-  </section>
+  </div>
 
   <footer>
-    <p><strong>CAP ÉTUDES</strong> — Votre avenir, votre choix. • Fondée par Hadil Rassas</p>
+    <p><strong>CAP ÉTUDES</strong> — Votre cap vers l'université en Europe • Fondée par Hadil Rassas</p>
   </footer>
 
+  <script>
+    const WHATSAPP_NUMBER = "21627215136";
+    const EMAIL_ADDRESS = "rassashadil14@gmail.com";
+
+    function openStepModal(stepLabel) {
+      document.getElementById("modalStep").value = stepLabel;
+      document.getElementById("modalStatus").textContent = "";
+
+      const destSelect = document.getElementById("modalDest");
+      if (stepLabel.includes("France")) destSelect.value = "France";
+      else if (stepLabel.includes("Allemagne")) destSelect.value = "Allemagne";
+      else if (stepLabel.includes("Italie")) destSelect.value = "Italie";
+
+      document.getElementById("stepModal").classList.add("open");
+    }
+
+    function closeStepModal() {
+      document.getElementById("stepModal").classList.remove("open");
+    }
+
+    function closeOnBackdrop(e) {
+      if (e.target.id === "stepModal") closeStepModal();
+    }
+
+    function handleFormSubmit(e, source) {
+      e.preventDefault();
+      const channel = (e.submitter && e.submitter.value) || "whatsapp";
+
+      const step = source === "modal"
+        ? document.getElementById("modalStep").value
+        : document.getElementById("mainStep").value;
+      const name = source === "modal"
+        ? document.getElementById("modalName").value.trim()
+        : document.getElementById("mainName").value.trim();
+      const phone = source === "modal"
+        ? document.getElementById("modalPhone").value.trim()
+        : document.getElementById("mainPhone").value.trim();
+      const level = source === "modal"
+        ? document.getElementById("modalLevel").value
+        : document.getElementById("mainLevel").value;
+      const dest = source === "modal"
+        ? document.getElementById("modalDest").value
+        : document.getElementById("mainDest").value;
+      const notes = source === "modal"
+        ? document.getElementById("modalNotes").value.trim()
+        : document.getElementById("mainNotes").value.trim();
+
+      const message =
+        `Bonjour CAP ÉTUDES,\n` +
+        `Je souhaite faire une demande pour : ${step}\n` +
+        `• Nom : ${name}\n` +
+        `• Téléphone / WhatsApp : ${phone}\n` +
+        `• Niveau : ${level}\n` +
+        `• Destination : ${dest}` +
+        (notes ? `\n• Précisions : ${notes}` : "");
+
+      const statusEl = source === "modal"
+        ? document.getElementById("modalStatus")
+        : document.getElementById("mainStatus");
+
+      if (channel === "email") {
+        const subject = encodeURIComponent(`CAP ÉTUDES — ${step}`);
+        const body = encodeURIComponent(message);
+        window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+        statusEl.textContent = "Votre messagerie e-mail s'ouvre avec votre demande préremplie.";
+      } else {
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        statusEl.textContent = "WhatsApp s'ouvre avec votre demande structurée.";
+      }
+    }
+  </script>
 </body>
 </html>
